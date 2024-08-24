@@ -1,5 +1,4 @@
 import MineralResource from "./sections/mineral_resource/MineralResource";
-import OrgChart from "./OrgChart";
 
 function MainContent() {
   return (
