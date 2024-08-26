@@ -1,4 +1,4 @@
-import MainContent from "./components/MainContent"
+import Home from "./pages/Home/Home"
 import NavBar from "./components/NavBar"
 import './styles/styles.css'
 
@@ -6,7 +6,7 @@ function App() {
   return (
     <>
       <NavBar />
-      <MainContent />
+      <Home />
     </>
   )
 }

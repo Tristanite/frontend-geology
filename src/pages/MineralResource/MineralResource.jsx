@@ -1,4 +1,4 @@
-function MainContent() {
+function MineralResource() {
   return (
     <>
       <h1>Mineral Resource Section</h1>
@@ -14,4 +14,4 @@ function MainContent() {
   );
 }
 
-export default MainContent;
+export default MineralResource;
