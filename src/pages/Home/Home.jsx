@@ -1,11 +1,8 @@
-import MineralResource from "./sections/mineral_resource/MineralResource";
-
-function MainContent() {
+function Home() {
   return (
     <>
       {/* This section will be converted into an organizational chart */}
       {/* When the chart is clicked, it will display the section dashboard */}
-      {/* <MineralResource /> */}
       <h1>Mine Geology</h1>
       <h2>Grade Control</h2>
       <h2>Mineral Resource</h2>
@@ -19,4 +16,4 @@ function MainContent() {
   );
 }
 
-export default MainContent;
+export default Home;

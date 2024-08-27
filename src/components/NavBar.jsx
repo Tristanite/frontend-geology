@@ -5,8 +5,8 @@ function NavBar() {
         <h1>Mine Geology Division</h1>
         <ul className="nav-items">
           <li>Home</li>
-          <li>Mine Geology</li>
-          <li>Mine Geotechnical Engineering</li>
+          <li>Geology</li>
+          <li>Geotechnical</li>
           <li>Organizational Chart</li>
         </ul>
       </nav>

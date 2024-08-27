@@ -1,14 +1,15 @@
-import Home from "./pages/Home/Home"
-import NavBar from "./components/NavBar"
-import './styles/styles.css'
+import { BrowserRouter as Router } from "react-router-dom";
+import AppRoutes from "./routes";
+import NavBar from "./components/NavBar";
+import "./styles/styles.css";
 
 function App() {
   return (
-    <>
+    <Router>
       <NavBar />
-      <Home />
-    </>
-  )
+      <AppRoutes />
+    </Router>
+  );
 }
 
-export default App
+export default App;
