@@ -24,7 +24,7 @@
 
 .navbar li {
   position: relative; /* Create positioning context for pseudo-element */
-  padding: 20px;
+  padding: 15px;
 }
 
 .navbar a {
