@@ -1,20 +1,16 @@
 body {
   margin: 0;
+  background-color: #d3d5d7;
+  color: #050517;
+  font-family: "Roboto", sans-serif;
 }
 
-.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background-color: rgb(191, 191, 191)   ;
-  padding: 0px 20px 0px 20px;
+html {
+  overflow: -moz-scrollbars-none;
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
 }
 
-.nav-items {
-  list-style: none;
-  display: flex;
-}
-
-.nav-items > li {
-  padding: 10px;
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
 }

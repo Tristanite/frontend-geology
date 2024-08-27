@@ -1,0 +1,50 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0px 20px;
+  width: calc(1920px * 0.8);
+  height: 75px;
+  margin: 0 auto;
+}
+
+.navbar h1 {
+  font-weight: 500;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  padding: 0;
+  margin: 0; /* Added to remove default margin */
+}
+
+.navbar li {
+  position: relative; /* Create positioning context for pseudo-element */
+  padding: 20px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: #050517; /* Default text color */
+  position: relative; /* Create positioning context for pseudo-element */
+  display: block; /* Ensure the entire area is clickable */
+  transition: color 0.3s ease; /* Smooth transition for color */
+}
+
+.navbar a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0; /* Position the underline at the bottom of the link */
+  width: 100%;
+  height: 2px; /* Thickness of the underline */
+  background-color: #CF5C36; /* Color of the underline */
+  transform: scaleX(0); /* Initially hide the underline */
+  transform-origin: bottom left; /* Animate from left to right */
+  transition: transform 0.3s ease; /* Smooth transition for the underline */
+}
+
+.navbar a:hover::after {
+  transform: scaleX(1); /* Show the underline on hover */
+}
