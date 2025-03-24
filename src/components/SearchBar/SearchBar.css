@@ -14,7 +14,7 @@
 
 .search-bar input:hover {
   border-color: #cf5c36;
-  box-shadow: 0 0 0 2px #CF5C3640;
+  box-shadow: 0 0 0 2px #cf5c3640;
 }
 
 .search-bar input:focus {

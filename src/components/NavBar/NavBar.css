@@ -15,6 +15,13 @@
   font-weight: 500; 
 }
 
+.search-bar {
+  position: absolute;
+  left: 50%;
+  top: 50%; /* Aligns vertically */
+  transform: translate(-50%, -50%); /* Centers both horizontally and vertically */
+}
+
 .navbar ul {
   list-style: none;
   display: flex;
