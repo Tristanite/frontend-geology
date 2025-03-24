@@ -5,7 +5,7 @@ import MineralResource from "../pages/MineralResource/MineralResource";
 const AppRoutes = () => (
   <Routes>
     <Route path="/" element={<Home />} />
-    <Route path="/mineralresource" element={<MineralResource />} />
+    <Route path="/mineral-resource" element={<MineralResource />} />
   </Routes>
 );
 
