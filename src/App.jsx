@@ -1,15 +1,18 @@
 import { BrowserRouter as Router } from "react-router-dom";
 import AppRoutes from "./routes";
-import NavBar from "./components/NavBar/NavBar";
+import NavBar from "./components/NavBar";
+import NavBarTailwind from "./components/NavBarTailwind";
 import "./styles/styles.css";
 
-function App() {
+export default function App() {
   return (
-    <Router>
-      <NavBar />
-      <AppRoutes />
-    </Router>
+    <>
+      <div className="mx-auto max-w-7xl">
+        <NavBarTailwind />
+        <Router>
+          <AppRoutes />
+        </Router>
+      </div>
+    </>
   );
 }
-
-export default App;
