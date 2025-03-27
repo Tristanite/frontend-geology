@@ -1,4 +1,4 @@
-const Inventory = () => {
+export default function Inventory() {
   const data = [
     {
       id: 1,
@@ -34,50 +34,71 @@ const Inventory = () => {
   });
 
   return (
-    <div>
-      <table>
+    <div className="overflow-x-auto p-6 bg-gray-100 rounded-xl shadow-xl">
+      <table className="w-full border-collapse text-lg text-center bg-white shadow-lg rounded-lg overflow-hidden">
         <thead>
           <tr>
-            <th colSpan="9">
+            <th
+              colSpan="9"
+              className="bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-4 font-bold text-xl uppercase tracking-wide"
+            >
               Mineral Resources Inventory as of {formattedDate} at 0.12% Cu
               cut-off
             </th>
           </tr>
-        </thead>
-        <thead>
-          <tr>
-            <th rowSpan="2">Deposit</th>
-            <th colSpan="2">Measured</th>
-            <th colSpan="2">Indicated</th>
-            <th colSpan="2">Inferred</th>
-            <th colSpan="2">Combined</th>
+          <tr className="bg-yellow-400 text-white">
+            <th rowSpan="2" className="p-4 border border-white">
+              Deposit
+            </th>
+            <th colSpan="2" className="p-4 border border-white">
+              Measured
+            </th>
+            <th colSpan="2" className="p-4 border border-white">
+              Indicated
+            </th>
+            <th colSpan="2" className="p-4 border border-white">
+              Inferred
+            </th>
+            <th colSpan="2" className="p-4 border border-white">
+              Combined
+            </th>
           </tr>
-          <tr>
-            <th>Tonnage</th>
-            <th>Grade</th>
-            <th>Tonnage</th>
-            <th>Grade</th>
-            <th>Tonnage</th>
-            <th>Grade</th>
-            <th>Tonnage</th>
-            <th>Grade</th>
+          <tr className="bg-yellow-400 text-white">
+            <th className="p-3 border border-white">Tonnage</th>
+            <th className="p-3 border border-white">Grade</th>
+            <th className="p-3 border border-white">Tonnage</th>
+            <th className="p-3 border border-white">Grade</th>
+            <th className="p-3 border border-white">Tonnage</th>
+            <th className="p-3 border border-white">Grade</th>
+            <th className="p-3 border border-white">Tonnage</th>
+            <th className="p-3 border border-white">Grade</th>
           </tr>
         </thead>
         <tbody>
           {data.map((row, index) => (
             <tr
               key={row.id}
-              className={index === data.length - 1 ? "bold-row" : ""}
+              className={`${
+                index % 2 === 0 ? "bg-gray-100" : "bg-white"
+              } hover:bg-yellow-200 transition-all`}
             >
-              <td>{row.deposit}</td>
-              <td>{row.measured.tonnage.toLocaleString()}</td>
-              <td>{row.measured.grade}</td>
-              <td>{row.indicated.tonnage.toLocaleString()}</td>
-              <td>{row.indicated.grade}</td>
-              <td>{row.inferred.tonnage.toLocaleString()}</td>
-              <td>{row.inferred.grade}</td>
-              <td>{row.combined.tonnage.toLocaleString()}</td>
-              <td>{row.combined.grade}</td>
+              <td className="p-4 border font-semibold">{row.deposit}</td>
+              <td className="p-4 border">
+                {row.measured.tonnage.toLocaleString()}
+              </td>
+              <td className="p-4 border">{row.measured.grade}</td>
+              <td className="p-4 border">
+                {row.indicated.tonnage.toLocaleString()}
+              </td>
+              <td className="p-4 border">{row.indicated.grade}</td>
+              <td className="p-4 border">
+                {row.inferred.tonnage.toLocaleString()}
+              </td>
+              <td className="p-4 border">{row.inferred.grade}</td>
+              <td className="p-4 border font-bold">
+                {row.combined.tonnage.toLocaleString()}
+              </td>
+              <td className="p-4 border font-bold">{row.combined.grade}</td>
             </tr>
           ))}
         </tbody>
@@ -86,4 +107,4 @@ const Inventory = () => {
   );
 };
 
-export default Inventory;
+
