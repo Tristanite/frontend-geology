@@ -1,7 +1,8 @@
-import DatabaseStats from "./Tables/DatabaseStats/DatabaseStats";
-import Inventory from "./Tables/Inventory/Inventory";
 import { useEffect, useState } from "react";
 import { fetchData, fetchFunction } from "../../../api"; // Import the API function
+import DatabaseStats from "./Tables/DatabaseStats";
+import Inventory from "./Tables/Inventory";
+import GradeTonnage from "./Tables/GradeTonnage";
 
 export default function MineralResource() {
   const today = new Date();
@@ -33,30 +34,14 @@ export default function MineralResource() {
         </button>
       </div>
       <section className="mb-6">
-        <h2 className="text-2xl font-semibold">Database Statistics</h2>
         <DatabaseStats />
-        <p className="text-gray-600 mt-2">As of {formattedDate}</p>
       </section>
       <section className="mb-6">
-        <h2 className="text-2xl font-semibold">Geological Model</h2>
-      </section>
-      <section className="mb-6">
-        <h2 className="text-2xl font-semibold">Block Model Update</h2>
-      </section>
-      <section className="mb-6">
-        <h2 className="text-2xl font-semibold">Inventory</h2>
         <Inventory />
       </section>
-      <h2 className="text-2xl font-semibold">Reconciliation</h2>
-      <h2 className="text-2xl font-semibold mt-4">Performance</h2>
-      <p className="mt-4 text-gray-600">Test message: {message}</p>
-      <button
-        onClick={handleButtonClick}
-        className="mt-4 px-4 py-2 bg-red-600 text-white rounded-md hover:bg-red-700 transition"
-      >
-        Get Hacked!
-      </button>
-      {testFunction !== null && <p className="mt-4">{testFunction}</p>}
+      <section className="mb-6">
+        <GradeTonnage />
+      </section>
     </div>
   );
 }

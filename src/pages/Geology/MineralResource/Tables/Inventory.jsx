@@ -34,44 +34,44 @@ export default function Inventory() {
   });
 
   return (
-    <div className="overflow-x-auto p-6 bg-gray-100 rounded-xl shadow-xl">
-      <table className="w-full border-collapse text-lg text-center bg-white shadow-lg rounded-lg overflow-hidden">
+    <div className="max-w-5xl mx-auto overflow-x-auto p-6 bg-white rounded-xl shadow-xl">
+      <table className="w-full border-collapse text-lg text-center bg-white shadow-lg overflow-hidden">
         <thead>
           <tr>
             <th
               colSpan="9"
-              className="bg-gradient-to-r from-yellow-500 to-orange-600 text-white py-4 font-bold text-xl uppercase tracking-wide"
+              className=" text-gray-700 py-4 font-bold text-xl uppercase tracking-wide"
             >
               Mineral Resources Inventory as of {formattedDate} at 0.12% Cu
               cut-off
             </th>
           </tr>
-          <tr className="bg-yellow-400 text-white">
-            <th rowSpan="2" className="p-4 border border-white">
+          <tr className="bg-gray-800 text-white">
+            <th rowSpan="2" className="py-2 border border-white">
               Deposit
             </th>
-            <th colSpan="2" className="p-4 border border-white">
+            <th colSpan="2" className="py-2 border border-white">
               Measured
             </th>
-            <th colSpan="2" className="p-4 border border-white">
+            <th colSpan="2" className="py-2 border border-white">
               Indicated
             </th>
-            <th colSpan="2" className="p-4 border border-white">
+            <th colSpan="2" className="py-2 border border-white">
               Inferred
             </th>
-            <th colSpan="2" className="p-4 border border-white">
+            <th colSpan="2" className="py-2 border border-white">
               Combined
             </th>
           </tr>
-          <tr className="bg-yellow-400 text-white">
-            <th className="p-3 border border-white">Tonnage</th>
-            <th className="p-3 border border-white">Grade</th>
-            <th className="p-3 border border-white">Tonnage</th>
-            <th className="p-3 border border-white">Grade</th>
-            <th className="p-3 border border-white">Tonnage</th>
-            <th className="p-3 border border-white">Grade</th>
-            <th className="p-3 border border-white">Tonnage</th>
-            <th className="p-3 border border-white">Grade</th>
+          <tr className="bg-gray-800 text-white">
+            <th className="py-1 border border-white">Tonnage</th>
+            <th className="py-1 border border-white">Grade</th>
+            <th className="py-1 border border-white">Tonnage</th>
+            <th className="py-1 border border-white">Grade</th>
+            <th className="py-1 border border-white">Tonnage</th>
+            <th className="py-1 border border-white">Grade</th>
+            <th className="py-1 border border-white">Tonnage</th>
+            <th className="py-1 border border-white">Grade</th>
           </tr>
         </thead>
         <tbody>
@@ -80,25 +80,27 @@ export default function Inventory() {
               key={row.id}
               className={`${
                 index % 2 === 0 ? "bg-gray-100" : "bg-white"
-              } hover:bg-yellow-200 transition-all`}
+              } hover:bg-gray-200 transition-all ${
+                index === data.length - 1 ? "font-bold" : "" // Apply font-bold to the last row
+              }`}
             >
-              <td className="p-4 border font-semibold">{row.deposit}</td>
-              <td className="p-4 border">
+              <td className="py-2 border font-semibold">{row.deposit}</td>
+              <td className="py-2 border">
                 {row.measured.tonnage.toLocaleString()}
               </td>
-              <td className="p-4 border">{row.measured.grade}</td>
-              <td className="p-4 border">
+              <td className="py-2 border">{row.measured.grade}</td>
+              <td className="py-2 border">
                 {row.indicated.tonnage.toLocaleString()}
               </td>
-              <td className="p-4 border">{row.indicated.grade}</td>
-              <td className="p-4 border">
+              <td className="py-2 border">{row.indicated.grade}</td>
+              <td className="py-2 border">
                 {row.inferred.tonnage.toLocaleString()}
               </td>
-              <td className="p-4 border">{row.inferred.grade}</td>
-              <td className="p-4 border font-bold">
+              <td className="py-2 border">{row.inferred.grade}</td>
+              <td className="py-2 border">
                 {row.combined.tonnage.toLocaleString()}
               </td>
-              <td className="p-4 border font-bold">{row.combined.grade}</td>
+              <td className="py-2 border">{row.combined.grade}</td>
             </tr>
           ))}
         </tbody>
