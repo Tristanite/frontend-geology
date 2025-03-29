@@ -35,13 +35,10 @@ export default function Inventory() {
 
   return (
     <div className="max-w-5xl mx-auto overflow-x-auto p-6 bg-white rounded-xl shadow-xl">
-      <table className="w-full border-collapse text-lg text-center bg-white shadow-lg overflow-hidden">
+      <table className="w-full border-collapse text-center overflow-hidden">
         <thead>
           <tr>
-            <th
-              colSpan="9"
-              className=" text-gray-700 py-4 font-bold text-xl uppercase tracking-wide"
-            >
+            <th colSpan="9" className=" text-gray-700 py-4 font-bold text-xl ">
               Mineral Resources Inventory as of {formattedDate} at 0.12% Cu
               cut-off
             </th>
@@ -84,29 +81,21 @@ export default function Inventory() {
                 index === data.length - 1 ? "font-bold" : "" // Apply font-bold to the last row
               }`}
             >
-              <td className="py-2 border font-semibold">{row.deposit}</td>
-              <td className="py-2 border">
-                {row.measured.tonnage.toLocaleString()}
-              </td>
-              <td className="py-2 border">{row.measured.grade}</td>
-              <td className="py-2 border">
+              <td className="py-2 font-semibold">{row.deposit}</td>
+              <td className="py-2 ">{row.measured.tonnage.toLocaleString()}</td>
+              <td className="py-2 ">{row.measured.grade}</td>
+              <td className="py-2 ">
                 {row.indicated.tonnage.toLocaleString()}
               </td>
-              <td className="py-2 border">{row.indicated.grade}</td>
-              <td className="py-2 border">
-                {row.inferred.tonnage.toLocaleString()}
-              </td>
-              <td className="py-2 border">{row.inferred.grade}</td>
-              <td className="py-2 border">
-                {row.combined.tonnage.toLocaleString()}
-              </td>
-              <td className="py-2 border">{row.combined.grade}</td>
+              <td className="py-2 ">{row.indicated.grade}</td>
+              <td className="py-2 ">{row.inferred.tonnage.toLocaleString()}</td>
+              <td className="py-2 ">{row.inferred.grade}</td>
+              <td className="py-2 ">{row.combined.tonnage.toLocaleString()}</td>
+              <td className="py-2 ">{row.combined.grade}</td>
             </tr>
           ))}
         </tbody>
       </table>
     </div>
   );
-};
-
-
+}

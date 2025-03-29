@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { fetchData, fetchFunction } from "../../../api"; // Import the API function
-import DatabaseStats from "./Tables/DatabaseStats";
-import Inventory from "./Tables/Inventory";
-import GradeTonnage from "./Tables/GradeTonnage";
+import DatabaseStats from "./tables/DatabaseStats";
+import Inventory from "./tables/Inventory";
+import GradeTonnage from "./tables/GradeTonnage";
 
 export default function MineralResource() {
   const today = new Date();
@@ -23,7 +23,7 @@ export default function MineralResource() {
   };
 
   return (
-    <div className="h-[calc(100vh-75px)] flex flex-col mx-auto pt-[75px]">
+    <div className="flex flex-col mx-auto mt-4">
       <h1 className="text-3xl font-bold mb-4">Mineral Resource Section</h1>
       <div className="mb-6 space-x-4">
         <button className="px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition">

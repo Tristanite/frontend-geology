@@ -1,13 +1,12 @@
-import "./Exploration.css";
+import RecentHoles from "./tables/RecentHoles";
 
-function Exploration() {
+export default function Exploration() {
   return (
     <>
-      <div className="explo-items">
-        <h1>Exploration</h1>
+      <div>
+        <h1 className="text-3xl font-bold mb-4 mt-8">Exploration</h1>
+        <RecentHoles />
       </div>
     </>
   );
 }
-
-export default Exploration;

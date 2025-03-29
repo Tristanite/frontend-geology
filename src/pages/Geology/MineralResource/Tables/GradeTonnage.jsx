@@ -339,7 +339,7 @@ export default function GradeTonnage() {
           Tabulation of Resource Estimates by Copper cut-off grade
         </p>
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse">
+          <table className="w-full border-collapse ">
             <thead className="bg-gray-800 text-white">
               <tr>
                 <th rowSpan="2" className="py-1 px-4">

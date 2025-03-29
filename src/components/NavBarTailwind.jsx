@@ -22,7 +22,7 @@ export default function NavBarTailwind() {
                       <a href="/geology/mineral-resource">Mineral Resource</a>
                     </li>
                     <li>
-                      <a>Exploration</a>
+                      <a href="/geology/exploration">Exploration</a>
                     </li>
                     <li>
                       <a>Pit Operations</a>
