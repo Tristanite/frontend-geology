@@ -45,12 +45,13 @@ export const fetchDBStats = async () => {
 export const fetchRecentHoles = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/recent-holes`);
-    return response.data.data; // ✅ Correctly returning the "data" array
+    return response.data; // Returning the "table" array from the API response
   } catch (error) {
     console.error("Error fetching database stats:", error);
     return []; // Return an empty array on error to prevent crashes
   }
 };
+
 
 export const fetchGISData = async () => {
   try {

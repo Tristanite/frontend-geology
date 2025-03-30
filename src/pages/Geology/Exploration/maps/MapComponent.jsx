@@ -1,52 +1,56 @@
 import { useState, useEffect } from "react";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
-import { fetchGISData } from "../../../../api";
+import { fetchRecentHoles } from "../../../../api"; // Import the API function
 import "leaflet/dist/leaflet.css";
 
 export default function MapComponent() {
-  const [data, setData] = useState([]);
+  const [points, setPoints] = useState([]);
 
   useEffect(() => {
-    fetchGISData()
+    fetchRecentHoles()
       .then((response) => {
-        if (Array.isArray(response)) {
-          // ✅ Directly check if response is an array
-          const parsedData = response.map((point) => ({
-            ...point,
-            geom: JSON.parse(point.geom), // ✅ Parse `geom`
-          }));
-          setData(parsedData);
-        } else {
-          console.error("Unexpected API response format:", response);
-          setData([]); // Ensures data is always an array
+        if (response?.map) {
+          const parsedPoints = response.map
+            .map((point) => {
+              const match = point.st_astext.match(/POINT\(([^ ]+) ([^ ]+)\)/);
+              if (!match) return null;
+
+              return {
+                ...point,
+                lng: parseFloat(match[1]), // Extract longitude
+                lat: parseFloat(match[2]), // Extract latitude
+              };
+            })
+            .filter(Boolean); // Remove null values
+
+          setPoints(parsedPoints);
         }
       })
       .catch((error) => {
-        console.error("Error fetching GIS data:", error);
-        setData([]);
+        console.error("Error fetching drill hole data:", error);
       });
   }, []);
 
   return (
     <MapContainer
-      center={[10.336, 123.726]} // Default center
+      center={[10.335564, 123.72813]} // Default center
       zoom={15}
       style={{ height: "500px", width: "100%" }}
     >
       <TileLayer
-        url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+        attribution='&copy; <a href="https://www.esri.com">Esri</a> contributors'
       />
-      {data.map((point) => {
-        if (!point.geom || !point.geom.coordinates) return null;
-        const [lng, lat] = point.geom.coordinates;
-
-        return (
-          <Marker key={point.id} position={[lat, lng]}>
-            <Popup>{point.test_name}</Popup>
-          </Marker>
-        );
-      })}
+      {points.map((point) => (
+        <Marker key={point.hole_id} position={[point.lat, point.lng]}>
+          <Popup>
+            <strong>{point.hole_id}</strong> <br />
+            Depth: {point.max_depth}m <br />
+            Category: {point.category} <br />
+            Date: {point.date_from}
+          </Popup>
+        </Marker>
+      ))}
     </MapContainer>
   );
 }

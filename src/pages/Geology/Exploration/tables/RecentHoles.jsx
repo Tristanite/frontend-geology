@@ -2,12 +2,13 @@ import { fetchRecentHoles } from "../../../../api"; // Import the API function
 import { useState, useEffect } from "react";
 
 export default function RecentHoles() {
-  const [data, setData] = useState([]);
+  const [data, setData] = useState({ table: [] });
 
   useEffect(() => {
     fetchRecentHoles().then(setData);
   }, []);
 
+  
   return (
     <>
       <div className="mx-auto max-w-5xl my-8 p-4 bg-white rounded-lg shadow-xl">
@@ -28,7 +29,7 @@ export default function RecentHoles() {
               </tr>
             </thead>
             <tbody>
-              {data.map((item, index) => (
+              {data.table.map((item, index) => (
                 <tr
                   key={index}
                   className={`${
