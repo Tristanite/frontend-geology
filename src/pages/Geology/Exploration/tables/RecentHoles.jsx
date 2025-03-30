@@ -10,7 +10,7 @@ export default function RecentHoles() {
 
   return (
     <>
-      <div className="mx-auto max-w-5xl mt-8 p-4 bg-white rounded-lg shadow-xl">
+      <div className="mx-auto max-w-5xl my-8 p-4 bg-white rounded-lg shadow-xl">
         <h2 className="text-2xl font-semibold text-gray-700 mb-2">
           Recent Holes
         </h2>
