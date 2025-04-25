@@ -62,3 +62,24 @@ export const fetchGISData = async () => {
     return []; // Return an empty array on error to prevent crashes
   }
 };
+
+export const fetchGCData = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/benches`);
+    console.log("API Response Data:", response.data); // Check the response data in the console
+
+    // Parse the geom string into a GeoJSON object
+    const benchesWithGeoJSON = response.data.benches.map((bench) => {
+      const geom = JSON.parse(bench.geom); // Parse the geom string into an object
+      return {
+        ...bench,
+        geom, // Add parsed GeoJSON object
+      };
+    });
+
+    return benchesWithGeoJSON;
+  } catch (error) {
+    console.error("Error fetching database stats:", error);
+    return []; // Return an empty array on error to prevent crashes
+  }
+};

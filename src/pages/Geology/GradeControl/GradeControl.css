@@ -1,8 +1,0 @@
-.gc-items {
-  width: calc(1920px * 0.8);
-  height: calc(100vh - 75px);
-  display: flex;
-  margin: 0 auto;
-  padding-top: 75px; /* NavBar offset */
-  flex-direction: column;
-}

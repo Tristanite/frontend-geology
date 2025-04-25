@@ -2,7 +2,7 @@ export default function NavBarTailwind() {
   return (
     <>
       <div className="w-full max-w-7xl mx-auto">
-        <div className="navbar bg-base-100 shadow-sm">
+        <div className="navbar bg-base-100 shadow-sm z-50 top-0">
           <div className="flex-1">
             <a className="btn btn-ghost text-xl">Geology Division</a>
           </div>
@@ -12,11 +12,11 @@ export default function NavBarTailwind() {
                 <a href="/">Home</a>
               </li>
               <li>
-                <details>
+                <details className="relative">
                   <summary>Geology</summary>
-                  <ul className="bg-base-100 rounded-t-none p-2">
+                  <ul className="bg-base-100 rounded-t-none p-2 z-50">
                     <li>
-                      <a>Grade Control</a>
+                      <a href="/geology/grade-control">Grade Control</a>
                     </li>
                     <li>
                       <a href="/geology/mineral-resource">Mineral Resource</a>
@@ -25,7 +25,7 @@ export default function NavBarTailwind() {
                       <a href="/geology/exploration">Exploration</a>
                     </li>
                     <li>
-                      <a>Pit Operations</a>
+                      <a href="/geology/pit-operations">Pit Operations</a>
                     </li>
                   </ul>
                 </details>

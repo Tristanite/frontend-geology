@@ -18,7 +18,6 @@ export default function Home() {
         </div>
         <div>
         </div>
-        <p>hello</p>
         <p>{message}</p>
       </div>
     </>
