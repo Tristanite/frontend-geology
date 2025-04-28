@@ -12,26 +12,7 @@ export const fetchMessage = async () => {
   }
 };
 
-export const fetchData = async () => {
-  try {
-    const response = await axios.get(`${API_BASE_URL}/test_message`);
-    return response.data.message; // ✅ Correct field
-  } catch (error) {
-    console.error("Error fetching data:", error);
-    return "Error fetching data";
-  }
-};
-
-export const fetchFunction = async () => {
-  try {
-    const response = await axios.get(`${API_BASE_URL}/test_function`);
-    return response.data.message; // ✅ Correct field
-  } catch (error) {
-    console.error("Error fetching data:", error);
-    return "Error fetching data";
-  }
-};
-
+// Mineral Resource
 export const fetchDBStats = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/get_database_stats`);
@@ -42,6 +23,19 @@ export const fetchDBStats = async () => {
   }
 };
 
+
+export const fetchCuData = async () => {
+  try {
+    const response = await axios.get(`${API_BASE_URL}/cu_data`);
+    return response.data; // ✅ Return the whole response (data and stats)
+  } catch (error) {
+    console.error("Error fetching database stats:", error);
+    return { data: [], stats: null }; // Return empty structure to avoid crash
+  }
+};
+
+
+// Exploration
 export const fetchRecentHoles = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/recent-holes`);
@@ -53,6 +47,7 @@ export const fetchRecentHoles = async () => {
 };
 
 
+// Grade Control
 export const fetchGISData = async () => {
   try {
     const response = await axios.get(`${API_BASE_URL}/gis-db`);
@@ -62,6 +57,7 @@ export const fetchGISData = async () => {
     return []; // Return an empty array on error to prevent crashes
   }
 };
+
 
 export const fetchGCData = async () => {
   try {
